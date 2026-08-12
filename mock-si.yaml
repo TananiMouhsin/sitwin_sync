@@ -1,0 +1,103 @@
+  applications:
+    - id: payment-system
+      name: Payment System
+
+    - id: customer-portal
+      name: Customer Portal
+
+  apis:
+    - id: payment-api
+      name: Payment API
+
+    - id: customer-api
+      name: Customer API
+      
+    - id: fraud-api
+      name: Fraud API
+
+    - id: notification-api
+      name: Notification API
+
+  databases:
+    - id: payment-db
+      name: Payment Database
+
+    - id: customer-db
+      name: Customer Database
+
+    - id: fraud-db
+      name: Fraud Database
+
+  processes:
+    - id: payment-processing
+      name: Payment Processing
+
+    - id: customer-onboarding
+      name: Customer Onboarding
+
+  capabilities:
+    - id: payment-management
+      name: Payment Management
+
+    - id: customer-management
+      name: Customer Management
+
+  data_entities:
+    - id: payment
+      name: Payment
+
+    - id: customer
+      name: Customer
+
+  relationships:
+    - from: payment-management
+      type: SUPPORTS
+      to: payment-processing
+
+    - from: payment-processing
+      type: USES
+      to: payment-system
+
+    - from: payment-system
+      type: CALLS
+      to: payment-api
+
+    - from: payment-api
+      type: ACCESSES
+      to: payment-db
+
+    - from: payment-db
+      type: CONTAINS
+      to: payment
+
+    - from: customer-management
+      type: SUPPORTS
+      to: customer-onboarding
+
+    - from: customer-onboarding
+      type: USES
+      to: customer-portal
+
+    - from: customer-portal
+      type: CALLS
+      to: customer-api
+
+    - from: customer-api
+      type: ACCESSES
+      to: customer-db
+
+    - from: customer-db
+      type: CONTAINS
+      to: customer
+
+    - from: payment-system
+      type: CALLS
+      to: fraud-api
+
+    - from: fraud-api
+      type: ACCESSES
+      to: fraud-db
+
+    - from: customer-portal
+      type: CALLS
+      to: notification-api

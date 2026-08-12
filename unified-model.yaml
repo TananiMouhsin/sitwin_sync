@@ -1,0 +1,14 @@
+entities:
+  - BusinessCapability
+  - BusinessProcess
+  - Application
+  - API
+  - Database
+  - DataEntity
+
+relationships:
+  - SUPPORTS
+  - USES
+  - CALLS
+  - ACCESSES
+  - CONTAINS
